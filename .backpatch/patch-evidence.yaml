@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.1.12.1-backpatch-00001
+release: 3.1.12.1-backpatch-00002
 baseline: v3.1.12+backpatch.baseline
 fixes:
   - cve: CVE-2026-41701
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.amqp:spring-rabbit
-    note: New in this release; ported onto 3.1.12; fixed at 3.1.12.1-backpatch-00001 (backpatch-spring-amqp@8d05e85).
+    note: Carried from 3.1.12.1-backpatch-00001; ported onto 3.1.12; fixed at 3.1.12.1-backpatch-00001 (backpatch-spring-amqp@8d05e85).
+  - cve: CVE-2026-41714
+    upstream_fix_url: https://github.com/spring-projects/spring-amqp/commit/690da5c2e614298728a955f52c75039969a6c3c7
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41714
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-amqp/commit/02d0ca8
+    basis: backport
+    artifacts:
+      - org.springframework.amqp:spring-rabbit
+    note: New in this release; ported onto 3.1.12; fixed at 3.1.12.1-backpatch-00002 (backpatch-spring-amqp@02d0ca8).
 tests:
-  commit: 8d05e85061f0d060452e0ebf72cf36ad4fb5a29b
+  commit: 02d0ca8c66f6b88c39011cedf5bdca6052396399
   command: ./gradlew --no-daemon :spring-rabbit:test --continue (Gradle 8.12.1 wrapper of the repository, repositories read through a Central mirror, no broker so @RabbitAvailable tests skip; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-rabbit-3.1.12.1-backpatch-00001-tests.zip
-  report_sha256: 55616424292d646798fc87298d7dc96c4413284de5a6711d9059671927aca529
+  report: spring-rabbit-3.1.12.1-backpatch-00002-tests.zip
+  report_sha256: f79d1cd79c6a174b7e844d7bdba3a2c437ac5ff7b06a98f4cd475f03c61251c0
   result: pass
-  note: 1149 tests at the patch commit, 499 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 with release 17 (Central's 3.1.12 jar names JDK 24.0.1, same release 17 target).
+  note: 1155 tests at the patch commit, 500 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 with release 17 (Central's 3.1.12 jar names JDK 24.0.1, same release 17 target).
