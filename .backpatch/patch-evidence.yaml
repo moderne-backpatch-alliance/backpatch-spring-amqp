@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.2.22.RELEASE-backpatch-00001
+release: 2.2.22.RELEASE-backpatch-00002
 baseline: v2.2.22.RELEASE+backpatch.baseline
 fixes:
   - cve: CVE-2026-41701
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.amqp:spring-rabbit
-    note: New in this release; ported onto 2.2.22.RELEASE; fixed at 2.2.22.RELEASE-backpatch-00001 (backpatch-spring-amqp@3510b27).
+    note: Carried from 2.2.22.RELEASE-backpatch-00001; ported onto 2.2.22.RELEASE; fixed at 2.2.22.RELEASE-backpatch-00001 (backpatch-spring-amqp@3510b27).
+  - cve: CVE-2026-41714
+    upstream_fix_url: https://github.com/spring-projects/spring-amqp/commit/690da5c2e614298728a955f52c75039969a6c3c7
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41714
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-amqp/commit/b19da83
+    basis: backport
+    artifacts:
+      - org.springframework.amqp:spring-rabbit
+    note: New in this release; ported onto 2.2.22.RELEASE; fixed at 2.2.22.RELEASE-backpatch-00002 (backpatch-spring-amqp@b19da83).
 tests:
-  commit: 3510b27050035417deaba254e8b197b29e378ade
+  commit: b19da834586377255ecdb26eac30a0d583b0e63b
   command: ./gradlew --no-daemon :spring-rabbit:test --continue (Gradle 5.6.4 wrapper of the repository, repositories read through a Central mirror, no broker so @RabbitAvailable tests skip; the report decides)
   runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
-  report: spring-rabbit-2.2.22.RELEASE-backpatch-00001-tests.zip
-  report_sha256: 5e3ef0c87a538b6583bb6283353d62d982cf343cbb1607fc0a8f27f15c49f257
+  report: spring-rabbit-2.2.22.RELEASE-backpatch-00002-tests.zip
+  report_sha256: 7734156c40d069ee02a60fdb31bb6610f2c73415629ed1c635a39959a3551736
   result: pass
-  note: 2148 tests at the patch commit, 496 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.2.22.RELEASE jar names JDK 1.8.0_302).
+  note: 2154 tests at the patch commit, 496 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.2.22.RELEASE jar names JDK 1.8.0_302).
