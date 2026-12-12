@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.3.16.1-backpatch-00001
+baseline: v2.3.16+backpatch.baseline
+fixes:
+  - cve: CVE-2026-41701
+    upstream_fix_url: https://github.com/spring-projects/spring-amqp/commit/1beed578185cfc23199ac353470432146e18b8ce
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41701
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-amqp/commit/6150efd
+    basis: backport
+    artifacts:
+      - org.springframework.amqp:spring-rabbit
+    note: New in this release; ported onto 2.3.16; fixed at 2.3.16.1-backpatch-00001 (backpatch-spring-amqp@6150efd).
+tests:
+  commit: 6150efdcb4aa02fb3348e1f7122f6341b13f5487
+  command: ./gradlew --no-daemon :spring-rabbit:test --continue (Gradle 6.8.2 wrapper of the repository, read through a generated build.local.gradle without the grgit, asciidoctor and artifactory plugins, repositories read through a Central mirror, no broker so @RabbitAvailable tests skip; the report decides)
+  runtime: OpenJDK 1.8.0_382 (Zulu), Gradle wrapper of the repository
+  report: spring-rabbit-2.3.16.1-backpatch-00001-tests.zip
+  report_sha256: e41147da2d01d9c3f57605e7f9f5bfa9fdf2657545416aeb672758217bdcb303
+  result: pass
+  note: 2213 tests at the patch commit, 533 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 2.3.16 jar names JDK 1.8.0_302).
